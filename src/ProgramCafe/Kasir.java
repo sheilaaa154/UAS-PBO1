@@ -3,24 +3,16 @@ package ProgramCafe;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-// =======================================================================
-// [1] CLASS & OBJECT -> class utama logika kasir (tidak berisi method main,
-// method main ada di class terpisah MainKasir.java)
-// =======================================================================
 public class Kasir {
 
-    // [12] ARRAY / ARRAYLIST
+    // array arraylist
     private ArrayList<Menu> daftarMenu = new ArrayList<>();
     private ArrayList<ItemPesanan> keranjang = new ArrayList<>();
 
-    // [11] IO SEDERHANA -> Scanner untuk input dari kasir
+    // io sederhana = Scanner untuk input dari kasir
     private Scanner scanner = new Scanner(System.in);
 
-    // -------------------------------------------------------------------
-    // Mengisi 45 menu bawaan ke dalam ArrayList daftarMenu
-    // [9] SELEKSI (if-else if) dipakai untuk menentukan kategori otomatis
-    // berdasarkan rentang nomor menu, lalu membuat object subclass yang sesuai
-    // -------------------------------------------------------------------
+
     private void tambahMenu(int nomor, String nama, double harga) {
         if (nomor >= 1 && nomor <= 10) {
             daftarMenu.add(new Makanan(nomor, nama, harga, "Makanan Berat"));
@@ -33,9 +25,9 @@ public class Kasir {
         }
     }
 
-    // [1] method public -> dipanggil dari MainKasir.java
+    // method public = dipanggil dari MainKasir.java
     public void inisialisasiMenu() {
-        // Makanan Berat (1-10)
+        // makanan berat (1-10)
         tambahMenu(1, "Nasi Goreng Spesial", 28000);
         tambahMenu(2, "Mie Goreng Premium", 25000);
         tambahMenu(3, "Ayam Geprek Nasi", 23000);
@@ -47,7 +39,7 @@ public class Kasir {
         tambahMenu(9, "Nasi Ayam Bakar", 27000);
         tambahMenu(10, "Steak Ayam Crispy", 35000);
 
-        // Snack / Makanan Ringan (11-20)
+        // snack / makanan ringan (11-20)
         tambahMenu(11, "Kentang Goreng (French Fries)", 15000);
         tambahMenu(12, "Cireng Crispy", 12000);
         tambahMenu(13, "Roti Bakar Cokelat Keju", 18000);
@@ -59,7 +51,7 @@ public class Kasir {
         tambahMenu(19, "Dimsum Ayam (4 pcs)", 18000);
         tambahMenu(20, "Onion Rings", 15000);
 
-        // Minuman Non-Kopi (21-35)
+        // minuman non-Kopi (21-35)
         tambahMenu(21, "Es Teh Manis", 7000);
         tambahMenu(22, "Matcha Latte", 22000);
         tambahMenu(23, "Jus Alpukat", 18000);
@@ -76,7 +68,7 @@ public class Kasir {
         tambahMenu(34, "Milkshake Vanilla", 19000);
         tambahMenu(35, "Virgin Mojito", 18000);
 
-        // Minuman Kopi (36-45)
+        // minuman kopi (36-45)
         tambahMenu(36, "Espresso", 12000);
         tambahMenu(37, "Americano", 15000);
         tambahMenu(38, "Caffe Latte", 20000);
@@ -89,19 +81,13 @@ public class Kasir {
         tambahMenu(45, "Cold Brew Coffee", 19000);
     }
 
-    // -------------------------------------------------------------------
-    // Menampilkan seluruh daftar menu (1-45) dengan rapi per kategori
-    // [10] PERULANGAN (for) dipakai untuk menelusuri ArrayList daftarMenu
-    // [8] POLYMORPHISM -> memanggil tampilkanDetail() yang perilakunya
-    //     berbeda tergantung objeknya Makanan atau Minuman
-    // -------------------------------------------------------------------
     public void tampilkanMenu() {
         System.out.println("=================================================================");
-        System.out.println("                     DAFTAR MENU KAFE (1 - 45)                  ");
+        System.out.println("                     DAFTAR MENU CAFE (1 - 45)                  ");
         System.out.println("=================================================================");
 
         for (int i = 0; i < daftarMenu.size(); i++) {
-            // [9] SELEKSI (if) -> menampilkan judul kategori saat kelompok berganti
+            // [9] SELEKSI (if) = menampilkan judul kategori saat kelompok berganti
             if (i == 0) {
                 System.out.println("--- MAKANAN BERAT ---");
             } else if (i == 10) {
@@ -116,10 +102,7 @@ public class Kasir {
         System.out.println("=================================================================");
     }
 
-    // -------------------------------------------------------------------
-    // Mencari objek Menu berdasarkan nomor (linear search)
-    // [10] PERULANGAN (for-each)
-    // -------------------------------------------------------------------
+    // perulangan (for-each)
     private Menu cariMenuByNomor(int nomor) {
         for (Menu m : daftarMenu) {
             if (m.getNomor() == nomor) {
@@ -129,10 +112,7 @@ public class Kasir {
         return null;
     }
 
-    // -------------------------------------------------------------------
-    // Proses input pesanan oleh kasir, input berulang sampai ketik 0
-    // [10] PERULANGAN (while) + [11] IO SEDERHANA + [13] ERROR HANDLING
-    // -------------------------------------------------------------------
+    // perulangan (while) + io sederhana
     public void prosesPesanan() {
         System.out.println("\nSilakan masukkan pesanan pelanggan.");
         System.out.println("Ketik NOMOR MENU (1-45), atau ketik 0 jika selesai.\n");
@@ -144,13 +124,13 @@ public class Kasir {
             try {
                 int nomor = Integer.parseInt(inputNomor);
 
-                // [9] SELEKSI -> proses berhenti jika input 0
+                // seleksi = proses berhenti jika input 0
                 if (nomor == 0) {
                     System.out.println("Input pesanan selesai.\n");
                     break;
                 }
 
-                // [9] SELEKSI -> validasi rentang nomor menu
+                // seleksi = validasi rentang nomor menu
                 if (nomor < 1 || nomor > 45) {
                     System.out.println("!! Nomor menu tidak valid. Gunakan nomor 1-45.\n");
                     continue;
@@ -172,23 +152,20 @@ public class Kasir {
                         menuDipilih.getNama(), jumlah, menuDipilih.getHarga() * jumlah);
 
             } catch (NumberFormatException e) {
-                // [13] ERROR HANDLING -> menangkap input yang bukan angka
+                // [13] ERROR HANDLING = menangkap input yang bukan angka
                 System.out.println("!! Input harus berupa angka, silakan coba lagi.\n");
             }
         }
     }
 
-    // -------------------------------------------------------------------
-    // Menghitung total, meminta uang bayar, lalu mencetak struk akhir
-    // [10] PERULANGAN + [11] IO SEDERHANA + [13] ERROR HANDLING
-    // -------------------------------------------------------------------
+
     public void cetakStruk() {
         if (keranjang.isEmpty()) {
             System.out.println("Tidak ada pesanan yang dibuat. Program selesai.");
             return;
         }
 
-        // [10] PERULANGAN -> menjumlah subtotal seluruh item di keranjang
+        // perulangan = menjumlah subtotal seluruh item di keranjang
         double subtotal = 0;
         for (ItemPesanan item : keranjang) {
             subtotal += item.getSubtotal();
@@ -197,7 +174,7 @@ public class Kasir {
         double pajak = subtotal * 0.11; // PPN 11%
         double total = subtotal + pajak;
 
-        // Input uang bayar dengan error handling, mengulang sampai valid & cukup
+    
         double uangBayar = 0;
         boolean valid = false;
         while (!valid) {
@@ -208,14 +185,14 @@ public class Kasir {
             try {
                 uangBayar = Double.parseDouble(inputUang);
 
-                // [9] SELEKSI -> cek kecukupan uang bayar
+                // cek kecukupan uang bayar
                 if (uangBayar < total) {
                     System.out.println("!! Uang tidak cukup, silakan masukkan nominal lain.\n");
                 } else {
                     valid = true;
                 }
             } catch (NumberFormatException e) {
-                // [13] ERROR HANDLING -> menangkap input uang yang bukan angka
+                // menangkap input uang yang bukan angka
                 System.out.println("!! Input uang tidak valid, harap masukkan angka.\n");
             }
         }
@@ -224,8 +201,8 @@ public class Kasir {
 
         // Cetak struk belanja
         System.out.println("\n=================================================================");
-        System.out.println("                         STRUK BELANJA KAFE                     ");
-        System.out.println("=================================================================");
+        System.out.println("                   STRUK BELANJA CAFE JANJI JUANG                  ");
+        System.out.println("===================================================================");
         for (ItemPesanan item : keranjang) { // [10] PERULANGAN
             System.out.printf("%-30s %2dx  Rp %,10.0f%n",
                     item.getMenu().getNama(), item.getJumlah(), item.getSubtotal());
@@ -237,11 +214,10 @@ public class Kasir {
         System.out.printf("%-30s      Rp %,10.0f%n", "Uang Diterima", uangBayar);
         System.out.printf("%-30s      Rp %,10.0f%n", "Kembalian", kembalian);
         System.out.println("=================================================================");
-        System.out.println("           Terima kasih sudah berkunjung ke cafe Janji Juang!          ");
+        System.out.println("     Terima kasih sudah berkunjung ke cafe Janji Juang!          ");
         System.out.println("=================================================================");
     }
 
-    // [11] IO SEDERHANA -> tutup Scanner, dipanggil dari MainKasir setelah selesai
     public void tutupScanner() {
         scanner.close();
     }
